@@ -37,10 +37,10 @@
     var leadType = link.getAttribute("data-analytics-lead");
 
     if (href.indexOf("mailto:") === 0) {
-      sendEvent("generate_lead", {
-        lead_type: leadType || "email_inquiry",
-        lead_source_page: page,
-        link_url: "mailto_link"
+      sendEvent("business_inquiry_click", {
+        inquiry_type: leadType || "email_inquiry",
+        source_page: page,
+        link_type: "mailto"
       });
       return;
     }
