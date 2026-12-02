@@ -1,3 +1,12 @@
+/* Shared site analytics loader. Loaded once on pages that include favorites.js. */
+(function () {
+  if (window.__kurashiAnalyticsLoader) return;
+  window.__kurashiAnalyticsLoader = true;
+  var script = document.createElement("script");
+  script.src = "analytics.js?v=20261203-leads";
+  script.async = true;
+  document.head.appendChild(script);
+})();
 (function(){
   "use strict";
   const KEY="kurashiNaviFavoritesV1";
