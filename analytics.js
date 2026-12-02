@@ -47,7 +47,7 @@
 
     if (href.indexOf("tel:") === 0 && link.closest(".local-company-card, .contact-card")) {
       sendEvent("business_phone_click", {
-        lead_source_page: page,
+        source_page: page,
         business_category: link.closest(".local-company-card") ? "local_directory" : "official_contact"
       });
       return;
