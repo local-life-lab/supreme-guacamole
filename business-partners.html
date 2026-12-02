@@ -8,6 +8,14 @@
 <meta name="theme-color" content="#f6f1e8">
 <title>事業者の方へ｜掲載のご案内｜くらしのナビ</title>
 <link rel="stylesheet" href="article.css">
+<style>
+#partnerInquiryForm{display:grid;gap:8px;margin-top:14px}
+#partnerInquiryForm label{font-weight:700;margin-top:8px}
+#partnerInquiryForm input,#partnerInquiryForm select,#partnerInquiryForm textarea{box-sizing:border-box;width:100%;padding:11px 12px;border:1px solid #cfc4b8;border-radius:8px;background:#fff;color:#302a25;font:inherit}
+#partnerInquiryForm input:focus,#partnerInquiryForm select:focus,#partnerInquiryForm textarea:focus{outline:2px solid #8b735b;outline-offset:2px}
+#partnerInquiryForm .cta{border:0;cursor:pointer;font:inherit;margin-top:10px}
+#partnerFormStatus{font-size:13px}
+</style>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">暮</span>くらしのナビ</a><a class="home-link" href="index.html">トップページへ戻る →</a></header>
@@ -70,21 +78,45 @@
 <p>掲載条件や費用の有無は、内容を確認したうえで個別にご案内します。掲載相談だけで料金は発生せず、事前の合意なく有料掲載・紹介料が発生することはありません。費用や報酬を伴う紹介を行う場合は、利用者に分かる形で広告・紹介情報であることを表示します。掲載の有無は、費用だけで決めません。また、掲載による問い合わせ件数や売上を保証するものではありません。</p>
 
 <section class="note">
-<strong>お問い合わせ</strong>
-<p>掲載を希望される場合は、次の情報をメールでお知らせください。</p>
-<ul>
-<li>会社名・ご担当者名</li>
-<li>公式サイト・電話番号</li>
-<li>対応できるサービス・都道府県や市区町村</li>
-<li>確認できる許可・登録・資格等（該当する場合）</li>
-<li>掲載を希望するページ・カテゴリ</li>
-</ul>
-<p><a data-analytics-lead="partner_listing" href="mailto:kurashinonabi@gmail.com?subject=%E3%81%8F%E3%82%89%E3%81%97%E3%81%AE%E3%83%8A%E3%83%93%20%E6%8E%B2%E8%BC%89%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">kurashinonabi@gmail.com へ掲載について問い合わせる</a></p>
+<strong>掲載相談フォーム</strong>
+<p>下記に入力して送信すると、お使いのメールアプリが開き、入力内容を記載したメールが作成されます。内容を確認して送信してください。</p>
+<form id="partnerInquiryForm">
+<label for="partnerCompany">会社名・屋号 <span aria-hidden="true">（必須）</span></label>
+<input id="partnerCompany" name="company" type="text" maxlength="120" autocomplete="organization" required>
+<label for="partnerContact">ご担当者名</label>
+<input id="partnerContact" name="contact" type="text" maxlength="80" autocomplete="name">
+<label for="partnerWebsite">公式サイトURL <span aria-hidden="true">（必須）</span></label>
+<input id="partnerWebsite" name="website" type="url" maxlength="300" placeholder="https://example.jp" required>
+<label for="partnerPhone">事業者の電話番号</label>
+<input id="partnerPhone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+<label for="partnerCategory">掲載を希望する分野 <span aria-hidden="true">（必須）</span></label>
+<select id="partnerCategory" name="category" required>
+<option value="">選択してください</option>
+<option>水道修理・水漏れ対応</option>
+<option>ガス機器・住宅設備</option>
+<option>ハウスクリーニング・清掃</option>
+<option>鍵交換・防犯サービス</option>
+<option>不用品整理・回収・処分</option>
+<option>引っ越しサービス</option>
+<option>その他</option>
+</select>
+<label for="partnerAreas">対応できる都道府県・市区町村 <span aria-hidden="true">（必須）</span></label>
+<textarea id="partnerAreas" name="areas" rows="3" maxlength="500" placeholder="例：島根県松江市・出雲市、鳥取県米子市" required></textarea>
+<label for="partnerCredentials">許可・登録・資格等（該当する場合）</label>
+<textarea id="partnerCredentials" name="credentials" rows="3" maxlength="700"></textarea>
+<label for="partnerMessage">補足事項</label>
+<textarea id="partnerMessage" name="message" rows="3" maxlength="1000"></textarea>
+<button type="submit" class="cta">入力内容をメールにする</button>
+<p class="source-note">このフォームは入力内容を当サイトのサーバーに保存・送信しません。端末のメールアプリを開いて下書きを作成します。メールの送信前に内容をご確認ください。</p>
+<p id="partnerFormStatus" role="status" aria-live="polite"></p>
+</form>
+<p>メールアプリが開かない場合は、<a href="mailto:kurashinonabi@gmail.com">kurashinonabi@gmail.com</a> へ直接ご連絡ください。</p>
 </section>
 <p class="updated">くらしのナビは、利用者が安心して相談先を検討できるよう、掲載情報の確認と分かりやすい表示に努めます。</p>
 <a class="cta" href="index.html">困りごとのガイドに戻る</a>
 </main>
 <footer class="site-footer"><p>あなたの毎日に、小さな道しるべを。</p><nav class="footer-links"><a href="index.html">トップページ</a><a href="about.html">運営方針</a><a href="privacy-policy.html">プライバシーポリシー</a><a href="mailto:kurashinonabi@gmail.com">お問い合わせ</a></nav><p>© 2026 KURASHI NAVI</p></footer>
+<script src="partner-inquiry.js?v=20261203-1"></script>
 <script src="analytics.js?v=20261203-leads"></script>
 </body>
 </html>
