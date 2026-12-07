@@ -383,22 +383,38 @@ function closeGuide(){
   $("#guidePanel").hidden=true; $("#categories").scrollIntoView({behavior:"smooth"});
   currentGuide=null; currentGuideId=null; selectedAnswers=[];
 }
-document.querySelectorAll(".category-card").forEach(btn=>btn.addEventListener("click",()=>{
-  const category=btn.dataset.category;
+let activeTopicCategory="";
+const topicSearch=$("#topicSearch");
+const topicSearchStatus=$("#topicSearchStatus");
+function filterPopularTopics(){
+  const query=(topicSearch?.value||"").trim().toLocaleLowerCase("ja");
+  let visibleCount=0;
   document.querySelectorAll(".popular-row").forEach(row=>{
     const item=row.querySelector(".popular-item");
-    const visible=!!item && item.dataset.topicCategory===category;
-    if(item) item.hidden=!visible;
+    const categoryMatch=!activeTopicCategory || item?.dataset.topicCategory===activeTopicCategory;
+    const textMatch=!query || (item?.textContent||"").toLocaleLowerCase("ja").includes(query);
+    const visible=!!item && categoryMatch && textMatch;
     row.hidden=!visible;
+    if(item) item.hidden=!visible;
+    if(visible) visibleCount++;
   });
+  if(topicSearchStatus){
+    topicSearchStatus.textContent=query
+      ? (visibleCount ? "該当する困りごと："+visibleCount+"件" : "該当する項目がありません。別の言葉で検索してください。")
+      : (activeTopicCategory ? "このカテゴリーの困りごとを表示しています。" : "カテゴリーを選ぶか、気になる言葉を入力してください。");
+  }
+}
+document.querySelectorAll(".category-card").forEach(btn=>btn.addEventListener("click",()=>{
+  activeTopicCategory=btn.dataset.category||"";
+  if(topicSearch) topicSearch.value="";
+  filterPopularTopics();
   document.querySelector(".popular").scrollIntoView({behavior:"smooth",block:"start"});
 }));
+topicSearch?.addEventListener("input",filterPopularTopics);
 $("#showAllTopics").addEventListener("click",()=>{
-  document.querySelectorAll(".popular-row").forEach(row=>{
-    row.hidden=false;
-    const item=row.querySelector(".popular-item");
-    if(item) item.hidden=false;
-  });
+  activeTopicCategory="";
+  if(topicSearch) topicSearch.value="";
+  filterPopularTopics();
 });
 document.querySelectorAll("[data-quick]").forEach(btn=>btn.addEventListener("click",()=>{const id=btn.dataset.quick;if(id==="mynumber-lost"){window.location.href="guide-mynumber-lost.html";return;}if(id==="work-insurance"){window.location.href="guide-work-insurance.html";return;}if(id.startsWith("work-")){window.location.href="guide-work-issues.html#"+id;return;}if(id.startsWith("money-")){window.location.href="guide-money-issues.html#"+id;return;}if(id.startsWith("shopping-")){window.location.href="guide-shopping-issues.html#"+id;return;}if(id==="electric"){window.location.href="guide-electric.html";return;}if(id==="cleaning"){window.location.href="guide-cleaning.html";return;}if(id==="security"){window.location.href="guide-security.html";return;}if(id==="waste"){window.location.href="guide-waste.html";return;}if(id==="movingservice"){window.location.href="guide-moving-service.html";return;}openGuide(id);}));
 $("#languageSelect").addEventListener("change",e=>{
