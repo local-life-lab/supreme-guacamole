@@ -79,3 +79,12 @@
 .local-company-meta{color:var(--muted)}
 .local-company-link{display:inline-block;margin:8px 12px 4px 0;color:var(--brown);font-size:13px;font-weight:700}
 .local-company-disclosure{margin:10px 0 0;color:var(--muted);font-size:11px}
+
+
+/* Homepage topic search: accessible, mobile-first */
+.topic-search{max-width:620px;margin:0 0 18px}
+.topic-search label{display:block;margin:0 0 7px;font-size:13px;font-weight:700;color:var(--deep)}
+.topic-search input{display:block;width:100%;min-height:48px;padding:11px 14px;border:1px solid #d8cbbb;border-radius:10px;background:#fff;color:var(--deep);font:inherit;font-size:14px}
+.topic-search input:focus{outline:2px solid var(--brown);outline-offset:2px}
+.topic-search-status{margin:6px 0 0;color:var(--muted);font-size:11px}
+@media(max-width:700px){.topic-search{margin-bottom:14px}.topic-search input{font-size:16px}}
