@@ -15,6 +15,7 @@
       ["公式サイトURL", values.get("website")],
       ["電話番号", values.get("phone")],
       ["希望分野", values.get("category")],
+      ["希望する相談内容", values.get("plan")],
       ["対応地域", values.get("areas")],
       ["許可・登録・資格等", values.get("credentials")],
       ["補足事項", values.get("message")]
