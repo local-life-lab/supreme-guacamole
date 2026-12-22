@@ -93,3 +93,135 @@
 /* Use platform fonts on the homepage to avoid a render-blocking external font request. */
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .eyebrow,.brand-name small,.hero h1 em,.popular-stamp,.art-caption,.popular-item span,.footer-brand{font-family:Georgia,"Yu Mincho",serif}
+
+
+/* Blue + orange visual refresh: stronger contrast and clearer action hierarchy. */
+:root{
+  --paper:#123b66;
+  --cream:#f3f7fc;
+  --sand:#dce8f5;
+  --brown:#123b66;
+  --deep:#172b40;
+  --muted:#60758a;
+  --line:#d8e3ef;
+  --sage:#1677d2;
+}
+.site-header{
+  background:rgba(255,255,255,.97);
+  border-bottom:1px solid #d8e3ef;
+}
+.brand-mark{background:#123b66;color:#fff}
+.brand-name small{color:#60758a}
+.language-picker{border-color:#c9d9e9;color:#123b66}
+.language-picker select{color:#172b40}
+.hero{
+  background:#123b66;
+  color:#fff;
+}
+.hero .eyebrow{color:#9bc9f2}
+.hero h1{color:#fff}
+.hero h1 em{color:#ffbd59}
+.hero-lead{color:#e1edf8}
+.text-link{
+  color:#fff;
+  border:0;
+  border-radius:999px;
+  background:#e99527;
+  padding:12px 21px;
+  margin-top:22px;
+  box-shadow:0 5px 14px #071f3a40;
+}
+.text-link:hover{background:#d98216;transform:translateY(-1px)}
+.sun{background:#2d6597}
+.art-card-back{background:#69a9df}
+.art-card-front{background:#fff}
+.art-line{background:#dce8f5}
+.art-check{background:#1677d2;color:#fff}
+.plant i{background:#7bb7a0}
+.plant b{background:#b4d4c7}
+.art-caption{color:#d7e8f7}
+.category-section{background:#f3f7fc}
+.section-heading h2,.popular h2{color:#123b66}
+.section-note{color:#60758a}
+.category-card{
+  background:#fff;
+  border:1px solid #cbdced;
+  box-shadow:0 3px 12px #123b660b;
+}
+.category-card:hover{
+  border-color:#1677d2;
+  box-shadow:0 12px 26px #123b661c;
+}
+.category-icon{
+  background:#e6f1fb;
+  color:#1268b4;
+}
+.card-arrow{color:#e99527}
+.popular-stamp{color:#1677d2;border-color:#9fc2e2}
+.popular-list{border-color:#d8e3ef}
+.popular-item{border-color:#d8e3ef}
+.popular-item span,.popular-item i{color:#e18a1c}
+.popular-item:hover b{color:#1677d2}
+.topic-search input{border-color:#b9cee2}
+.topic-search input:focus{outline-color:#1677d2}
+.small-action{
+  border-color:#1677d2;
+  background:#eaf3fc;
+  color:#125d9e;
+}
+.trust-strip{background:#e6f0fa}
+.trust-icon{background:#d0e5f7;color:#125d9e}
+.trust-inner p{color:#526d86}
+.site-footer{
+  background:#123b66;
+  color:#dce9f6;
+}
+.footer-brand{color:#fff}
+.footer-links a{color:#dce9f6}
+.site-footer small{color:#b6cce1}
+.guide-panel{color:#172b40}
+.back-button{color:#1268b4}
+.question-card,.result-card{
+  border-color:#d8e3ef;
+  box-shadow:0 10px 30px #123b660e;
+}
+.step-label{color:#1677d2}
+.answer-option{
+  border-color:#cbdced;
+  background:#f5f9fd;
+}
+.answer-option:after{color:#e99527}
+.answer-option:hover{
+  background:#eaf3fc;
+  border-color:#1677d2;
+}
+.result-number{background:#1677d2}
+.result-first{background:#edf5fc;border-color:#d5e5f4}
+.result-section h4:before{background:#1677d2}
+.result-section--priority{background:#edf5fc;border-color:#d5e5f4}
+.result-section--documents{background:#f1f7f4;border-color:#dcebe3}
+.result-section--caution{background:#fff6eb;border-color:#f1dfc4}
+.result-section--caution h4:before{background:#e99527}
+.result-answers summary{color:#1268b4}
+.result-source{background:#f1f6fb}
+.result-source a,.result-source a:visited{color:#125d9e}
+.local-company-section{background:#f1f6fb;border-color:#d8e3ef}
+.local-company-link{color:#1268b4}
+.topic-search label{color:#123b66}
+.guide-directory-list{border-color:#d8e3ef}
+.guide-directory-list li{border-color:#d8e3ef}
+.guide-directory-list a:after{color:#e99527}
+.favorite-toggle{
+  border-color:#b9cee2;
+  color:#125d9e;
+}
+.favorite-toggle[aria-pressed="true"]{
+  background:#eaf3fc;
+  border-color:#1677d2;
+}
+.favorite-items li{border-color:#d8e3ef}
+.favorite-items a{color:#123b66}
+@media(max-width:700px){
+  .hero{background:#123b66}
+  .category-section{background:#f3f7fc}
+}
