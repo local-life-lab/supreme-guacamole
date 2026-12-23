@@ -278,3 +278,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
   .category-card{min-height:130px;padding:15px 13px}
   .category-desc{font-size:.78rem}
 }
+
+/* Selected category feedback */
+.category-card.is-active{border-color:var(--accent,#e58a45);background:linear-gradient(135deg,#eef5fb 0%,#fff8f1 100%);box-shadow:0 0 0 2px #e58a4530;}
+.category-card.is-active .card-arrow{color:var(--accent,#e58a45);}
