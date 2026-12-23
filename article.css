@@ -41,3 +41,28 @@ body{background:var(--guide-paper);color:var(--guide-ink);font-family:system-ui,
 .local-company-select{border-color:#b9cee2;color:var(--guide-ink)}.local-company-card{border-color:var(--guide-line)}
 .local-company-partner-link:hover{color:var(--guide-orange)}
 @media(max-width:600px){.article-wrap{padding-top:38px}}
+
+
+/* Final overrides for legacy inline styles inside individual guide pages. */
+.topic-options button{
+  border-color:var(--guide-line,#d8e3ef)!important;
+  background:#fff!important;
+  color:var(--guide-blue-strong,#0d3155)!important;
+}
+.topic-options button:hover,.topic-options button:focus{
+  outline-color:var(--guide-orange,#e99527)!important;
+  border-color:var(--guide-orange,#e99527)!important;
+  background:var(--guide-blue-soft,#eaf2fb)!important;
+}
+.answer-panel{
+  background:var(--guide-blue-soft,#eaf2fb)!important;
+  border:1px solid var(--guide-line,#d8e3ef)!important;
+  color:var(--guide-ink,#172b40)!important;
+}
+.answer-panel h2{color:var(--guide-blue-strong,#0d3155)!important}
+.notice{
+  background:#fff7ed!important;
+  border-left:4px solid var(--guide-orange,#e99527)!important;
+  color:var(--guide-ink,#172b40)!important;
+}
+.topic-options button:focus-visible{outline:3px solid var(--guide-orange,#e99527)!important;outline-offset:3px}
