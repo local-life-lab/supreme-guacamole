@@ -428,6 +428,10 @@ $("#showAllTopics")?.addEventListener("click",()=>{
   selectTopicCategory("");
 });
 const topicPageRoutes={
+  rent:"guide-rent.html",
+  refund:"guide-refund.html",
+  resign:"guide-resign.html",
+  gasleak:"guide-gasleak.html",
   rentincrease:"guide-rentincrease.html",
   noise:"guide-noise.html",
   unknowncharge:"guide-unknowncharge.html",
