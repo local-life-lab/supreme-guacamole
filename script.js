@@ -388,9 +388,10 @@ const topicSearch=$("#topicSearch");
 const topicSearchStatus=$("#topicSearchStatus");
 function filterPopularTopics(){
   const query=(topicSearch?.value||"").trim().toLocaleLowerCase("ja");
+  const rows=[...document.querySelectorAll(".popular-row")];
   let visibleCount=0;
-  document.querySelectorAll(".popular-row").forEach(row=>{
-    const item=row.querySelector(".popular-item");
+  rows.forEach(row=>{
+    const item=row.querySelector(".popular-item[data-topic-category]");
     const categoryMatch=!activeTopicCategory || item?.dataset.topicCategory===activeTopicCategory;
     const textMatch=!query || (item?.textContent||"").toLocaleLowerCase("ja").includes(query);
     const visible=!!item && categoryMatch && textMatch;
@@ -401,22 +402,77 @@ function filterPopularTopics(){
   if(topicSearchStatus){
     topicSearchStatus.textContent=query
       ? (visibleCount ? "該当する困りごと："+visibleCount+"件" : "該当する項目がありません。別の言葉で検索してください。")
-      : (activeTopicCategory ? "このカテゴリーの困りごとを表示しています。" : "カテゴリーを選ぶか、気になる言葉を入力してください。");
+      : (activeTopicCategory ? (visibleCount ? "このカテゴリーの困りごと："+visibleCount+"件" : "このカテゴリーの項目は準備中です。") : "カテゴリーを選ぶか、気になる言葉を入力してください。");
   }
 }
-document.querySelectorAll(".category-card").forEach(btn=>btn.addEventListener("click",()=>{
-  activeTopicCategory=btn.dataset.category||"";
+function selectTopicCategory(category){
+  activeTopicCategory=category||"";
   if(topicSearch) topicSearch.value="";
+  document.querySelectorAll(".category-card").forEach(card=>{
+    const active=card.dataset.category===activeTopicCategory;
+    card.classList.toggle("is-active",active);
+    card.setAttribute("aria-pressed",String(active));
+  });
   filterPopularTopics();
-  document.querySelector(".popular").scrollIntoView({behavior:"smooth",block:"start"});
-}));
-topicSearch?.addEventListener("input",filterPopularTopics);
-$("#showAllTopics").addEventListener("click",()=>{
-  activeTopicCategory="";
-  if(topicSearch) topicSearch.value="";
-  filterPopularTopics();
+  document.querySelector(".popular")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+// Delegated handling survives cards being re-rendered or modified by other scripts.
+document.addEventListener("click",event=>{
+  const card=event.target.closest(".category-card[data-category]");
+  if(!card) return;
+  event.preventDefault();
+  selectTopicCategory(card.dataset.category);
 });
-document.querySelectorAll("[data-quick]").forEach(btn=>btn.addEventListener("click",()=>{const id=btn.dataset.quick;if(id==="mynumber-lost"){window.location.href="guide-mynumber-lost.html";return;}if(id==="work-insurance"){window.location.href="guide-work-insurance.html";return;}if(id.startsWith("work-")){window.location.href="guide-work-issues.html#"+id;return;}if(id.startsWith("money-")){window.location.href="guide-money-issues.html#"+id;return;}if(id.startsWith("shopping-")){window.location.href="guide-shopping-issues.html#"+id;return;}if(id==="electric"){window.location.href="guide-electric.html";return;}if(id==="cleaning"){window.location.href="guide-cleaning.html";return;}if(id==="security"){window.location.href="guide-security.html";return;}if(id==="waste"){window.location.href="guide-waste.html";return;}if(id==="movingservice"){window.location.href="guide-moving-service.html";return;}openGuide(id);}));
+topicSearch?.addEventListener("input",filterPopularTopics);
+$("#showAllTopics")?.addEventListener("click",()=>{
+  selectTopicCategory("");
+});
+const topicPageRoutes={
+  rent:"guide-rent.html",
+  refund:"guide-refund.html",
+  resign:"guide-resign.html",
+  gasleak:"guide-gasleak.html",
+  rentincrease:"guide-rentincrease.html",
+  noise:"guide-noise.html",
+  unknowncharge:"guide-unknowncharge.html",
+  subscription:"guide-subscription.html",
+  unemployment:"guide-unemployment.html",
+  moving:"guide-moving.html",
+  leak:"guide-leak.html",
+  gasstove:"guide-gasstove.html",
+  electric:"guide-electric.html",
+  cleaning:"guide-cleaning.html",
+  security:"guide-security.html",
+  waste:"guide-waste.html",
+  movingservice:"guide-moving-service.html",
+  "mynumber-lost":"guide-mynumber-lost.html",
+  "work-insurance":"guide-work-insurance.html"
+};
+document.addEventListener("click",event=>{
+  const button=event.target.closest("[data-quick]");
+  if(!button) return;
+  const id=button.dataset.quick;
+  if(button.closest(".popular-row") && button.classList.contains("popular-item")){
+    event.preventDefault();
+    if(guides[id]){openGuide(id);return;}
+    if(id.startsWith("work-")){window.location.href="guide-work-issues.html#"+encodeURIComponent(id);return;}
+    if(id.startsWith("money-")){window.location.href="guide-money-issues.html#"+encodeURIComponent(id);return;}
+    if(id.startsWith("shopping-")){window.location.href="guide-shopping-issues.html#"+encodeURIComponent(id);return;}
+    const route=topicPageRoutes[id];
+    if(route){window.location.href=route;return;}
+    if(topicSearchStatus) topicSearchStatus.textContent="この困りごとの案内ページは現在準備中です。";
+    return;
+  }
+  // Retain quick-action behavior for non-directory controls.
+  if(id==="mynumber-lost"){window.location.href="guide-mynumber-lost.html";return;}
+  if(id==="work-insurance"){window.location.href="guide-work-insurance.html";return;}
+  if(id.startsWith("work-")){window.location.href="guide-work-issues.html#"+encodeURIComponent(id);return;}
+  if(id.startsWith("money-")){window.location.href="guide-money-issues.html#"+encodeURIComponent(id);return;}
+  if(id.startsWith("shopping-")){window.location.href="guide-shopping-issues.html#"+encodeURIComponent(id);return;}
+  if(topicPageRoutes[id]){window.location.href=topicPageRoutes[id];return;}
+  openGuide(id);
+});
+
 $("#languageSelect").addEventListener("change",e=>{
   currentLang=e.target.value; localize();
   if(currentGuide){
