@@ -63,6 +63,11 @@
       return;
     }
 
+    if (href.indexOf("contractors.html") !== -1 && link.closest(".area-cta, .howto")) {
+      sendEvent("area_cta_click", { link_source_page: page });
+      return;
+    }
+
     if (href.indexOf("business-partners.html") !== -1) {
       sendEvent("business_partner_page_click", { link_source_page: page });
     }
