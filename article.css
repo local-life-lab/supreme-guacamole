@@ -66,3 +66,11 @@ body{background:var(--guide-paper);color:var(--guide-ink);font-family:system-ui,
   color:var(--guide-ink,#172b40)!important;
 }
 .topic-options button:focus-visible{outline:3px solid var(--guide-orange,#e99527)!important;outline-offset:3px}
+
+/* Area CTA at the end of guide articles (Phase A) */
+.area-cta{margin:38px 0 8px;padding:24px;background:var(--guide-blue-soft,#eaf2fb);border:1px solid var(--guide-line,#d8e3ef);border-left:4px solid var(--guide-orange,#e99527);border-radius:16px}
+.area-cta h2{margin:0 0 10px;padding:0;border:0;font-size:19px;color:var(--guide-blue-strong,#0d3155)}
+.area-cta p{font-size:14px;line-height:1.9;color:#526a82;margin:0 0 14px}
+.area-cta .area-cta-link{display:inline-block;background:var(--guide-blue,#123b66);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px}
+.area-cta .area-cta-link:hover{background:var(--guide-blue-strong,#0d3155)}
+.area-cta .area-cta-note{font-size:12px;color:var(--guide-muted,#60758a);margin:12px 0 0}

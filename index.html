@@ -31,6 +31,7 @@
       <span class="brand-mark">暮</span>
       <span class="brand-name">くらしのナビ<small>YOUR LIFE, MADE EASIER.</small></span>
     </a>
+    <a href="easy-japanese.html" class="english-guide-link" style="margin-right:12px;font-size:.85rem">やさしい日本語</a>
     <a href="index-en.html" class="english-guide-link" style="margin-right:12px;font-size:.85rem">English guide</a>
     <label class="language-picker">
       <span class="sr-only">言語を選択</span>
@@ -80,12 +81,12 @@
         <span><b>✓</b> <span data-i18n="guideLabel">手順・必要書類・相談先が分かる</span></span>
       </div>
       <div class="category-grid" id="categoryGrid">
+        <button class="category-card" data-category="trouble"><span class="category-icon">⌁</span><span class="category-title" data-i18n="catTrouble">故障・トラブル</span><span class="category-desc" data-i18n="descTrouble">水漏れ・設備の故障など</span><span class="card-arrow">↗</span></button>
+        <button class="category-card" data-category="electric"><span class="category-icon">ϟ</span><span class="category-title" data-i18n="catElectric">電気のトラブル</span><span class="category-desc" data-i18n="descElectric">停電・ブレーカー・コンセントなど</span><span class="card-arrow">↗</span></button>
         <button class="category-card" data-category="home"><span class="category-icon">⌂</span><span class="category-title" data-i18n="catHome">住まい</span><span class="category-desc" data-i18n="descHome">家賃・退去・騒音など</span><span class="card-arrow">↗</span></button>
         <button class="category-card" data-category="money"><span class="category-icon">￥</span><span class="category-title" data-i18n="catMoney">お金・契約</span><span class="category-desc" data-i18n="descMoney">請求・解約・返金など</span><span class="card-arrow">↗</span></button>
         <button class="category-card" data-category="work"><span class="category-icon">▤</span><span class="category-title" data-i18n="catWork">仕事</span><span class="category-desc" data-i18n="descWork">退職・転職・失業給付など</span><span class="card-arrow">↗</span></button>
         <button class="category-card" data-category="procedures"><span class="category-icon">▧</span><span class="category-title" data-i18n="catProcedures">暮らしの手続き</span><span class="category-desc" data-i18n="descProcedures">引っ越し・届出など</span><span class="card-arrow">↗</span></button>
-        <button class="category-card" data-category="trouble"><span class="category-icon">⌁</span><span class="category-title" data-i18n="catTrouble">故障・トラブル</span><span class="category-desc" data-i18n="descTrouble">水漏れ・設備の故障など</span><span class="card-arrow">↗</span></button>
-        <button class="category-card" data-category="electric"><span class="category-icon">ϟ</span><span class="category-title" data-i18n="catElectric">電気のトラブル</span><span class="category-desc" data-i18n="descElectric">停電・ブレーカー・コンセントなど</span><span class="card-arrow">↗</span></button>
         <button class="category-card" data-category="shopping"><span class="category-icon">◇</span><span class="category-title" data-i18n="catShopping">買い物</span><span class="category-desc" data-i18n="descShopping">返品・保証・通販など</span><span class="card-arrow">↗</span></button>
         <button class="category-card" data-category="renovation"><span class="category-icon">⌂</span><span class="category-title">リフォーム・住宅改善</span><span class="category-desc">水回り・外壁・内装・断熱など</span><span class="card-arrow">↗</span></button>
       </div>
@@ -185,6 +186,19 @@
 
     <section class="trust-strip">
       <div class="trust-inner"><span class="trust-icon">✳</span><div><b data-i18n="trustTitle">信頼できる情報を、わかりやすく。</b><p data-i18n="trustText">公的機関・公式情報を確認しながら、次にすることを整理します。</p></div></div>
+    </section>
+
+
+    <section class="howto section-wrap" aria-labelledby="howtoTitle">
+      <p class="eyebrow">HOW TO USE</p>
+      <h2 id="howtoTitle">くらしのナビの使い方</h2>
+      <ol class="howto-steps">
+        <li><b>1. 困りごとを選ぶ</b><span>当てはまる項目をタップします。会員登録は不要です。</span></li>
+        <li><b>2. ガイドで確認する</b><span>手順・必要書類・期限・相談先を、公的機関・公式情報をもとに確認できます。</span></li>
+        <li><b>3. 都道府県で相談先を探す</b><span>自分で解決が難しいときは、お住まいの都道府県を選んで相談先・対応企業を探せます。</span></li>
+      </ol>
+      <p class="howto-note">掲載企業は、内容を確認し許可を得た企業のみです。地域や分野によっては、まだ掲載企業がない場合があります。その場合は公的な相談先をご利用ください。</p>
+      <a class="howto-cta" href="contractors.html">都道府県で相談先・対応企業を探す →</a>
     </section>
 
     <section class="guide-panel section-wrap" id="guidePanel" hidden>

@@ -282,3 +282,15 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 /* Selected category feedback */
 .category-card.is-active{border-color:var(--accent,#e58a45);background:linear-gradient(135deg,#eef5fb 0%,#fff8f1 100%);box-shadow:0 0 0 2px #e58a4530;}
 .category-card.is-active .card-arrow{color:var(--accent,#e58a45);}
+
+/* How-to-use funnel section (Phase A) */
+.howto{padding-top:56px;padding-bottom:64px}
+.howto h2{font-size:25px;letter-spacing:.04em;font-weight:700;color:#123b66;margin:0 0 22px}
+.howto-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.howto-steps li{background:#fff;border:1px solid #d8e3ef;border-radius:14px;padding:20px}
+.howto-steps b{display:block;color:#123b66;margin-bottom:8px}
+.howto-steps span{font-size:13px;line-height:1.8;color:#526d86}
+.howto-note{font-size:12px;line-height:1.8;color:#60758a;margin:16px 0}
+.howto-cta{display:inline-block;background:#123b66;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;box-shadow:0 5px 14px #123b6624}
+.howto-cta:hover{background:#0d3155}
+@media(max-width:700px){.howto-steps{grid-template-columns:1fr}.howto h2{font-size:21px}}
