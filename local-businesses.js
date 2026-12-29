@@ -27,6 +27,8 @@
       name: "便利屋お助けマスター北九州小倉店",
       prefectures: ["福岡県", "山口県"],
       cities: ["北九州市", "下関市"],
+      citiesByPrefecture: { "福岡県": ["北九州市"], "山口県": ["下関市"] },
+      displayNames: { "山口県": "便利屋お助けマスター北九州小倉店（下関）" },
       categories: ["renovation", "moving"],
       description: "リフォーム（内外装全般・外壁塗装・手すり取付・フロア貼り替えなどのプチリフォーム）と、市内単身のミニ引っ越しに対応しています。問い合わせは電話・Instagram DM・ホームページから受け付けています。",
       phone: "070-3861-1514",
@@ -142,10 +144,11 @@
       matches.forEach((company) => {
         const card = document.createElement("article");
         card.className = "local-company-card";
-        addText(card, "h5", "", company.name);
+        addText(card, "h5", "", (company.displayNames && company.displayNames[prefecture]) || company.name);
         if (company.description) addText(card, "p", "", company.description);
-        if (Array.isArray(company.cities) && company.cities.length) {
-          addText(card, "p", "local-company-meta", "対応地域：" + company.cities.join("・"));
+        const cities = (company.citiesByPrefecture && company.citiesByPrefecture[prefecture]) || company.cities;
+        if (Array.isArray(cities) && cities.length) {
+          addText(card, "p", "local-company-meta", "対応地域：" + cities.join("・"));
         }
         if (company.hours) {
           addText(card, "p", "local-company-meta", "営業時間：" + company.hours);
@@ -195,6 +198,9 @@
       company.verified === true &&
       company.permission === true &&
       company.status === "published"
-    );
+    ).map((company) => Object.assign({}, company, {
+      name: (company.displayNames && company.displayNames[prefecture]) || company.name,
+      cities: (company.citiesByPrefecture && company.citiesByPrefecture[prefecture]) || company.cities
+    }));
   };
 })();
