@@ -84,7 +84,7 @@
 <input class="local-company-select" id="renovationCity" type="text" maxlength="40" placeholder="例：松江市">
 <label class="local-company-label" for="renovationCompany">掲載確認済みの対応業者</label>
 <select class="local-company-select" id="renovationCompany" disabled><option value="">現在、掲載確認済みの業者はありません</option></select>
-<p class="local-company-empty" id="renovationCompanyStatus" role="status" aria-live="polite">現在、リフォーム分野の掲載許可・対応地域まで確認できた業者はありません。未確認の会社をおすすめとして表示することはありません。</p>
+<p class="local-company-empty" id="renovationCompanyStatus" role="status" aria-live="polite">工事内容と都道府県を選択すると、掲載状況を確認できます。</p><div id="renovationCompanyResult"></div>
 <a class="local-company-partner-link" href="business-partners.html?category=renovation">リフォーム事業者の掲載について</a>
 </section>
 <h2>業者へ相談する前に準備すること</h2><ol><li>改善したい場所と、困っている症状・希望を整理する。</li><li>建物の種類、築年数、戸建て・マンションの別、所有・賃貸の別を確認する。</li><li>可能な範囲で寸法・設備型番・写真を用意する。危険な場所には近づかない。</li><li>予算の上限、希望時期、工事中に使えないと困る設備を伝える。</li><li>同じ条件・工事範囲で複数社から見積もりを取り、内容を比較する。</li></ol>
@@ -95,7 +95,7 @@
 <p class="updated">最終確認日：2026年12月23日｜制度・補助金・工事条件は変更されるため、申請前に必ず公式情報をご確認ください。</p>
 <section class="sources"><h2>関連する困りごと</h2><ul><li><a href="guide-cleaning.html">ハウスクリーニング・害虫駆除</a></li><li><a href="guide-leak.html">水漏れが起きたとき</a></li><li><a href="guide-airconditioner.html">エアコンが効かない・動かない</a></li></ul></section>
 </main><footer class="site-footer"><p>あなたの毎日に、小さな道しるべを。</p><nav class="footer-links" aria-label="フッター"><a href="index.html">トップページ</a><a href="privacy-policy.html">プライバシーポリシー</a><a href="mailto:kurashinonabi@gmail.com">お問い合わせ</a></nav><p>© 2026 KURASHI NAVI</p></footer>
-<script src="favorites.js"></script><script src="analytics.js?v=20261207-all-pages"></script>
+<script src="favorites.js"></script><script src="analytics.js?v=20261207-all-pages"></script><script src="local-businesses.js?v=20261229-1"></script>
 <script>
 (function(){
 "use strict";
@@ -104,11 +104,19 @@ var pref=document.getElementById("renovationPrefecture");
 var city=document.getElementById("renovationCity");
 var company=document.getElementById("renovationCompany");
 var status=document.getElementById("renovationCompanyStatus");
-if(!type||!pref||!city||!company||!status)return;
+var result=document.getElementById("renovationCompanyResult");
+if(!type||!pref||!city||!company||!status||!result)return;
+function addLink(parent,href,text){
+var a=document.createElement("a");
+a.href=href;a.textContent=text;a.className="local-company-link";
+if(href.indexOf("http")===0){a.target="_blank";a.rel="noopener noreferrer";}
+parent.appendChild(a);
+}
 function update(){
 var selectedType=type.value, selectedPref=pref.value, selectedCity=city.value.trim();
 company.disabled=true;
 company.replaceChildren();
+result.replaceChildren();
 var option=document.createElement("option");
 option.value="";
 option.textContent="現在、掲載確認済みの業者はありません";
@@ -117,11 +125,42 @@ if(!selectedType||!selectedPref){
 status.textContent="工事内容と都道府県を選択すると、掲載状況を確認できます。";
 return;
 }
-var place=selectedPref+(selectedCity?" "+selectedCity:"");
-status.textContent=place+"の「"+type.options[type.selectedIndex].text+"」について、現在掲載許可・対応内容まで確認済みの業者はありません。掲載企業が確認できるまでは、会社名を推測で表示しません。";
-
+var matches=[];
+if((selectedType==="exterior"||selectedType==="interior")&&window.findLocalCompanies){
+matches=window.findLocalCompanies("renovation",selectedPref).filter(function(c){
+if(!selectedCity)return true;
+return (c.cities||[]).some(function(name){return name.indexOf(selectedCity)>=0||selectedCity.indexOf(name.replace("市",""))>=0;});
+});
 }
-[type,pref,city].forEach(function(el){el.addEventListener(el===city?"change":"change",update);});
+var place=selectedPref+(selectedCity?" "+selectedCity:"");
+if(!matches.length){
+status.textContent=place+"の「"+type.options[type.selectedIndex].text+"」について、現在掲載許可・対応内容まで確認済みの業者はありません。掲載企業が確認できるまでは、会社名を推測で表示しません。";
+return;
+}
+company.disabled=false;
+company.replaceChildren();
+matches.forEach(function(c){
+var o=document.createElement("option");
+o.value=c.id;o.textContent=c.name;
+company.appendChild(o);
+var card=document.createElement("article");
+card.className="local-company-card";
+var h=document.createElement("h5");h.textContent=c.name;card.appendChild(h);
+var d=document.createElement("p");d.textContent=c.description||"";card.appendChild(d);
+var meta=document.createElement("p");meta.className="local-company-meta";
+meta.textContent="対応地域："+(c.cities||[]).join("・")+(c.hours?"｜営業時間："+c.hours:"");
+card.appendChild(meta);
+if(c.phone)addLink(card,"tel:"+c.phone.replace(/[^0-9+]/g,""),"電話で問い合わせる（"+c.phone+"）");
+if(c.website)addLink(card,c.website,"公式サイトを見る ↗");
+if(c.instagram)addLink(card,c.instagram,"Instagramで問い合わせる ↗");
+var note=document.createElement("p");note.className="local-company-disclosure";
+note.textContent="掲載情報は確認時点のものです。依頼前に対応内容・料金・受付状況をご確認ください。";
+card.appendChild(note);
+result.appendChild(card);
+});
+status.textContent=place+"の「"+type.options[type.selectedIndex].text+"」で、掲載許可・対応内容を確認できた事業者が"+matches.length+"件あります。";
+}
+[type,pref,city].forEach(function(el){el.addEventListener("change",update);});
 city.addEventListener("input",update);
 update();
 })();
