@@ -15,13 +15,31 @@
   /*
    * 登録データの形式：
    * {
-   *   id, name, prefecture, cities: [], category, description,
-   *   phone, website, verified: true, permission: true, status: "published",
+   *   id, name, prefectures: [], cities: [], categories: [], description,
+   *   phone, website, instagram, hours, verified: true, permission: true, status: "published",
    *   wastePermitVerified: true（家庭ごみ回収を扱う場合は必須）
    * }
    * verified・permission・status の条件を満たさない企業は表示しない。
    */
-  const COMPANIES = [];
+  const COMPANIES = [
+    {
+      id: "otasuke-master-kitakyushu-kokura",
+      name: "便利屋お助けマスター北九州小倉店",
+      prefectures: ["福岡県", "山口県"],
+      cities: ["北九州市", "下関市"],
+      citiesByPrefecture: { "福岡県": ["北九州市"], "山口県": ["下関市"] },
+      displayNames: { "山口県": "便利屋お助けマスター北九州小倉店（下関）" },
+      categories: ["renovation", "moving"],
+      description: "リフォーム（内外装全般・外壁塗装・手すり取付・フロア貼り替えなどのプチリフォーム）と、市内単身のミニ引っ越しに対応しています。問い合わせは電話・Instagram DM・ホームページから受け付けています。",
+      phone: "070-3861-1514",
+      website: "https://kitakyushu-kokura.otasuke-master.com/",
+      instagram: "https://www.instagram.com/masterkokura/",
+      hours: "8:00〜19:00（休みなし。その他の時間は要相談）",
+      verified: true,
+      permission: true,
+      status: "published"
+    }
+  ];
 
   const SERVICE_BY_GUIDE = {
     leak: { category: "plumbing", label: "水道修理・水漏れ対応" },
@@ -29,7 +47,8 @@
     cleaning: { category: "cleaning", label: "ハウスクリーニング" },
     security: { category: "locksmith", label: "鍵・防犯サービス" },
     waste: { category: "waste-management", label: "不用品・粗大ごみの処分" },
-    movingservice: { category: "moving", label: "引っ越しサービス" }
+    movingservice: { category: "moving", label: "引っ越しサービス" },
+    renovation: { category: "renovation", label: "リフォーム・住宅改善" }
   };
 
   function safeExternalUrl(value) {
@@ -108,12 +127,12 @@
       try { localStorage.setItem("kurashi-selected-prefecture", prefecture); } catch (_) {}
 
       const matches = COMPANIES.filter((company) =>
-        company.prefecture === prefecture &&
-        company.category === service.category &&
+        (company.prefectures || [company.prefecture]).includes(prefecture) &&
+        (company.categories || [company.category]).includes(service.category) &&
         company.verified === true &&
         company.permission === true &&
         company.status === "published" &&
-        (company.category !== "waste-management" || company.wastePermitVerified === true)
+        (service.category !== "waste-management" || company.wastePermitVerified === true)
       );
 
       if (!matches.length) {
@@ -125,15 +144,19 @@
       matches.forEach((company) => {
         const card = document.createElement("article");
         card.className = "local-company-card";
-        addText(card, "h5", "", company.name);
+        addText(card, "h5", "", (company.displayNames && company.displayNames[prefecture]) || company.name);
         if (company.description) addText(card, "p", "", company.description);
-        if (Array.isArray(company.cities) && company.cities.length) {
-          addText(card, "p", "local-company-meta", "対応地域：" + company.cities.join("・"));
+        const cities = (company.citiesByPrefecture && company.citiesByPrefecture[prefecture]) || company.cities;
+        if (Array.isArray(cities) && cities.length) {
+          addText(card, "p", "local-company-meta", "対応地域：" + cities.join("・"));
+        }
+        if (company.hours) {
+          addText(card, "p", "local-company-meta", "営業時間：" + company.hours);
         }
         if (company.phone && /^[0-9+()-]+$/.test(company.phone)) {
           const phone = document.createElement("a");
           phone.href = "tel:" + company.phone.replace(/[^0-9+]/g, "");
-          phone.textContent = "電話で問い合わせる";
+          phone.textContent = "電話で問い合わせる（" + company.phone + "）";
           phone.className = "local-company-link";
           card.appendChild(phone);
         }
@@ -144,6 +167,16 @@
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.textContent = "公式サイトを見る ↗";
+          link.className = "local-company-link";
+          card.appendChild(link);
+        }
+        const instagram = safeExternalUrl(company.instagram);
+        if (instagram) {
+          const link = document.createElement("a");
+          link.href = instagram;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Instagramで問い合わせる ↗";
           link.className = "local-company-link";
           card.appendChild(link);
         }
@@ -158,4 +191,16 @@
   }
 
   window.renderLocalCompanySection = render;
+  window.findLocalCompanies = function (category, prefecture) {
+    return COMPANIES.filter((company) =>
+      (company.prefectures || [company.prefecture]).includes(prefecture) &&
+      (company.categories || [company.category]).includes(category) &&
+      company.verified === true &&
+      company.permission === true &&
+      company.status === "published"
+    ).map((company) => Object.assign({}, company, {
+      name: (company.displayNames && company.displayNames[prefecture]) || company.name,
+      cities: (company.citiesByPrefecture && company.citiesByPrefecture[prefecture]) || company.cities
+    }));
+  };
 })();
